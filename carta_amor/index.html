@@ -21,7 +21,8 @@
       padding: 30px;
       border-radius: 20px;
       text-align: center;
-      width: 320px;
+      width: 90%;
+      max-width: 360px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
       position: relative;
       z-index: 2;
@@ -33,6 +34,10 @@
 
     h2 {
       margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 14px;
     }
 
     .intro-img {
@@ -126,23 +131,62 @@
     /* 🎵 Botón música */
     .music-btn {
       position: fixed;
-      bottom: 20px;
+      top: 20px;
       right: 20px;
       width: 55px;
       height: 55px;
       border-radius: 50%;
       background: #ff4d6d;
-      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       border: none;
-      font-size: 22px;
       cursor: pointer;
       box-shadow: 0 6px 15px rgba(0,0,0,0.25);
       z-index: 5;
+    }
+
+    .music-btn span {
+      font-size: 22px;
+      color: white;
+      margin-left: 2px;
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 480px) {
+      h2 {
+        font-size: 22px;
+      }
+
+      p {
+        font-size: 15px;
+      }
+
+      button {
+        font-size: 16px;
+        padding: 14px 26px;
+      }
+
+      .music-btn {
+        width: 50px;
+        height: 50px;
+      }
+
+      .music-btn span {
+        font-size: 20px;
+      }
     }
   </style>
 </head>
 
 <body>
+
+  <!-- 🎵 Música -->
+  <audio id="music" src="music.mp3" loop></audio>
+
+  <button class="music-btn" id="musicBtn">
+    <span id="musicIcon">⏸️</span>
+  </button>
 
   <div class="card" id="card">
 
@@ -169,10 +213,6 @@
 
   </div>
 
-  <!-- 🎵 Música -->
-  <audio id="music" src="music.mp3" loop></audio>
-  <button class="music-btn" id="musicBtn">⏸️</button>
-
   <script>
     const startBtn = document.getElementById("start");
     const intro = document.getElementById("intro");
@@ -185,8 +225,7 @@
 
     const music = document.getElementById("music");
     const musicBtn = document.getElementById("musicBtn");
-
-    let isPlaying = true;
+    const musicIcon = document.getElementById("musicIcon");
 
     const messages = [
       "¿Estás segura? 👀",
@@ -197,21 +236,20 @@
     ];
 
     let count = 0;
+    let isPlaying = true;
 
-    // Intentar reproducir música al cargar
     window.addEventListener("load", () => {
       music.play().catch(() => {
         isPlaying = false;
-        musicBtn.textContent = "▶️";
+        musicIcon.textContent = "▶️";
       });
     });
 
-    // Forzar reproducción al primer clic
     document.addEventListener("click", () => {
       if (!isPlaying) {
         music.play();
         isPlaying = true;
-        musicBtn.textContent = "⏸️";
+        musicIcon.textContent = "⏸️";
       }
     }, { once: true });
 
@@ -219,10 +257,10 @@
       e.stopPropagation();
       if (isPlaying) {
         music.pause();
-        musicBtn.textContent = "▶️";
+        musicIcon.textContent = "▶️";
       } else {
         music.play();
-        musicBtn.textContent = "⏸️";
+        musicIcon.textContent = "⏸️";
       }
       isPlaying = !isPlaying;
     });
@@ -235,10 +273,8 @@
     noBtn.addEventListener("mouseover", () => {
       const x = Math.random() * 180;
       const y = Math.random() * 60;
-
       noBtn.style.left = x + "px";
       noBtn.style.top = y + "px";
-
       yesBtn.style.transform = `scale(${1 + count * 0.15})`;
       message.textContent = messages[count % messages.length];
       count++;
